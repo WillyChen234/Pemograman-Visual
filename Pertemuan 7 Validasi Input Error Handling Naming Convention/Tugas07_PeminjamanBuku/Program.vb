@@ -1,6 +1,5 @@
 Friend Module Program
 
-    ' Titik masuk utama aplikasi Windows Forms.
     <STAThread()>
     Friend Sub Main(args As String())
         Application.SetHighDpiMode(HighDpiMode.SystemAware)

@@ -4,10 +4,8 @@ Imports System.Text
 
 Public Class FrmPeminjamanBuku
 
-    ' Menyimpan daftar kode buku yang sedang dipinjam agar tidak dipinjam dua kali.
     Private ReadOnly daftarKodeDipinjam As New List(Of String)()
 
-    ' Memvalidasi seluruh isian form sekaligus dan menandai kontrol yang salah dengan errPinjam.
     Private Function ValidasiInput() As Boolean
         errPinjam.Clear()
         Dim valid As Boolean = True
@@ -46,7 +44,6 @@ Public Class FrmPeminjamanBuku
         Return valid
     End Function
 
-    ' Memeriksa apakah kode buku sudah tercatat dalam daftar peminjaman aktif.
     Private Function BukuSedangDipinjam(kode As String) As Boolean
         For Each kodeAda As String In daftarKodeDipinjam
             If kodeAda = kode Then
@@ -56,7 +53,6 @@ Public Class FrmPeminjamanBuku
         Return False
     End Function
 
-    ' Mengosongkan semua kontrol input dan menghapus seluruh ikon ErrorProvider.
     Private Sub BersihkanForm()
         txtKodeBuku.Clear()
         txtJudul.Clear()
@@ -67,12 +63,10 @@ Public Class FrmPeminjamanBuku
         txtKodeBuku.Focus()
     End Sub
 
-    ' Memperbarui teks status sesuai jumlah peminjaman yang sudah tercatat.
     Private Sub PerbaruiStatus()
         lblStatus.Text = "Jumlah peminjaman: " & lstPeminjaman.Items.Count.ToString()
     End Sub
 
-    ' Memvalidasi format dan duplikasi kode buku saat fokus meninggalkan txtKodeBuku.
     Private Sub txtKodeBuku_Validating(sender As Object, e As CancelEventArgs) Handles txtKodeBuku.Validating
         Dim teksKode As String = txtKodeBuku.Text.Trim()
         If teksKode = "" Then
@@ -90,7 +84,6 @@ Public Class FrmPeminjamanBuku
         End If
     End Sub
 
-    ' Mencatat data peminjaman ke ListBox setelah seluruh validasi lolos.
     Private Sub btnPinjam_Click(sender As Object, e As EventArgs) Handles btnPinjam.Click
         If Not ValidasiInput() Then
             lblStatus.Text = "Periksa isian yang bertanda merah."
@@ -113,13 +106,11 @@ Public Class FrmPeminjamanBuku
         PerbaruiStatus()
     End Sub
 
-    ' Mengosongkan form input dan menghapus tanda error tanpa memicu validasi.
     Private Sub btnBersihkan_Click(sender As Object, e As EventArgs) Handles btnBersihkan.Click
         BersihkanForm()
         PerbaruiStatus()
     End Sub
 
-    ' Mengekspor daftar peminjaman ke file peminjaman.csv di folder Documents dengan penanganan error.
     Private Sub btnEkspor_Click(sender As Object, e As EventArgs) Handles btnEkspor.Click
         If lstPeminjaman.Items.Count = 0 Then
             lblStatus.Text = "Daftar peminjaman masih kosong."

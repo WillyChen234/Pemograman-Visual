@@ -1,11 +1,9 @@
 Public Module ModValidasi
 
-    ' Memeriksa apakah teks kosong atau hanya berisi spasi.
     Public Function Kosong(teks As String) As Boolean
         Return String.IsNullOrWhiteSpace(teks)
     End Function
 
-    ' Memeriksa apakah teks memiliki panjang tertentu dan seluruh karakternya berupa digit.
     Public Function SemuaDigit(teks As String, panjang As Integer) As Boolean
         If teks Is Nothing OrElse teks.Length <> panjang Then
             Return False
@@ -20,7 +18,6 @@ Public Module ModValidasi
         Return True
     End Function
 
-    ' Memeriksa format kode buku: diawali "BK" (tidak peka huruf besar/kecil) diikuti tepat 4 digit angka.
     Public Function KodeBukuValid(kode As String) As Boolean
         If kode Is Nothing Then
             Return False

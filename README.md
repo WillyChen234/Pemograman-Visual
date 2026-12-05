@@ -11,3 +11,4 @@ Repository ini berisi kumpulan catatan dan materi kuliah/belajar Pemrograman Vis
 - [Pertemuan 6: Database (PostgreSQL, Supabase, Npgsql)](Pertemuan%206%20Database/catatan.md)
 - [Pertemuan 7: Validasi Input Error Handling Naming Convention](Pertemuan%207%20Validasi%20Input%20Error%20Handling%20Naming%20Convention/catatan.md) — [Tugas 07: Form Peminjaman Buku](Pertemuan%207%20Validasi%20Input%20Error%20Handling%20Naming%20Convention/Tugas07_PeminjamanBuku/)
 - [Pertemuan 8: DataGridView Array Koleksi Data](Pertemuan%208%20DataGridView%20Array%20Koleksi%20Data/catatan.md) — [Tugas 08: Inventaris Buku Perpustakaan](Pertemuan%208%20DataGridView%20Array%20Koleksi%20Data/Tugas08_InventarisBuku/)
+- [Pertemuan 13: Packaging Proyek Akhir WinForms](Pertemuan%2013%20Packaging%20Proyek%20Akhir%20WinForms/catatan.md)

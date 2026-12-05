@@ -1,11 +1,8 @@
 Public Class FrmInventarisBuku
 
-    ' Tabel inventaris buku yang disimpan di memori.
     Private tabelBuku As DataTable
-    ' Penanda agar event pencarian/pengurutan tidak berjalan sebelum Load selesai.
     Private sedangInisialisasi As Boolean = True
 
-    ' Menyiapkan struktur tabel dan minimal 10 data buku awal dari keempat kategori.
     Private Function BuatTabelBuku() As DataTable
         Dim tabel As New DataTable("Buku")
         tabel.Columns.Add("KodeBuku", GetType(String))
@@ -29,7 +26,6 @@ Public Class FrmInventarisBuku
         Return tabel
     End Function
 
-    ' Menginisialisasi DataTable, BindingSource, tampilan kolom, dan ringkasan saat form dibuka.
     Private Sub FrmInventarisBuku_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         tabelBuku = BuatTabelBuku()
         bsBuku.DataSource = tabelBuku
@@ -44,7 +40,6 @@ Public Class FrmInventarisBuku
         PerbaruiRingkasan()
     End Sub
 
-    ' Merapikan judul, lebar, dan perataan kolom DataGridView setelah DataSource diisi.
     Private Sub AturKolom()
         dgvBuku.Columns("KodeBuku").HeaderText = "Kode Buku"
         dgvBuku.Columns("KodeBuku").FillWeight = 85
@@ -58,7 +53,6 @@ Public Class FrmInventarisBuku
         dgvBuku.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
     End Sub
 
-    ' Memeriksa apakah kode buku sudah terdaftar di dalam tabelBuku.
     Private Function KodeSudahAda(kode As String) As Boolean
         For Each baris As DataRow In tabelBuku.Rows
             If baris("KodeBuku").ToString().ToUpperInvariant() = kode Then
@@ -68,7 +62,6 @@ Public Class FrmInventarisBuku
         Return False
     End Function
 
-    ' Memvalidasi seluruh input tambah buku dan menandai kesalahan lewat errBuku.
     Private Function ValidasiInput() As Boolean
         errBuku.Clear()
         Dim valid As Boolean = True
@@ -113,7 +106,6 @@ Public Class FrmInventarisBuku
         Return valid
     End Function
 
-    ' Mengosongkan isian input dan menghapus seluruh ikon ErrorProvider.
     Private Sub BersihkanForm()
         txtKodeBuku.Clear()
         txtJudul.Clear()
@@ -125,7 +117,6 @@ Public Class FrmInventarisBuku
         txtKodeBuku.Focus()
     End Sub
 
-    ' Menyusun dan menerapkan Filter gabungan (teks, kategori, dan stok habis) ke BindingSource.
     Private Sub TerapkanFilter()
         If sedangInisialisasi Then
             Return
@@ -174,7 +165,6 @@ Public Class FrmInventarisBuku
         PerbaruiRingkasan()
     End Sub
 
-    ' Menghitung jumlah baris tampil dan total stoknya dari dgvBuku.Rows.
     Private Sub PerbaruiRingkasan()
         Dim jumlahTampil As Integer = dgvBuku.Rows.Count
         Dim totalBuku As Integer = tabelBuku.Rows.Count
@@ -190,7 +180,6 @@ Public Class FrmInventarisBuku
         lblTotalStok.Text = "Total stok: " & totalStok.ToString()
     End Sub
 
-    ' Menambahkan buku baru ke tabelBuku setelah seluruh validasi lolos.
     Private Sub btnTambah_Click(sender As Object, e As EventArgs) Handles btnTambah.Click
         If Not ValidasiInput() Then
             Return
@@ -208,27 +197,22 @@ Public Class FrmInventarisBuku
         PerbaruiRingkasan()
     End Sub
 
-    ' Mengosongkan form input beserta ikon ErrorProvider.
     Private Sub btnBersihkan_Click(sender As Object, e As EventArgs) Handles btnBersihkan.Click
         BersihkanForm()
     End Sub
 
-    ' Memperbarui filter saat kata kunci pencarian diubah.
     Private Sub txtCari_TextChanged(sender As Object, e As EventArgs) Handles txtCari.TextChanged
         TerapkanFilter()
     End Sub
 
-    ' Memperbarui filter saat kategori filter diganti.
     Private Sub cboFilterKategori_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboFilterKategori.SelectedIndexChanged
         TerapkanFilter()
     End Sub
 
-    ' Memperbarui filter saat opsi hanya stok habis diubah.
     Private Sub chkStokHabis_CheckedChanged(sender As Object, e As EventArgs) Handles chkStokHabis.CheckedChanged
         TerapkanFilter()
     End Sub
 
-    ' Mengatur pengurutan data pada BindingSource sesuai pilihan cboUrut.
     Private Sub cboUrut_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboUrut.SelectedIndexChanged
         If sedangInisialisasi Then
             Return
